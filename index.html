@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Timer</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial;
+            background: #222;
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 60px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #start { background: green; color: white; }
+        #stop { background: red; color: white; }
+        #reset { background: gray; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>TIMER</h1>
+    <h1 id="time">0</h1>
+
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <button id="reset">Reset</button>
+</div>
+
+<script>
+let time = 0
+let timer = null
+
+const timeText = document.getElementById("time")
+const startBtn = document.getElementById("start")
+const stopBtn = document.getElementById("stop")
+const resetBtn = document.getElementById("reset")
+
+startBtn.addEventListener("click", () => {
+    if (timer !== null) return
+
+    timer = setInterval(() => {
+        time++
+        timeText.textContent = time
+    },1000)
+})
+
+stopBtn.addEventListener("click", () => {
+    clearInterval(timer)
+    timer = null
+})
+
+resetBtn.addEventListener("click", () => {
+    clearInterval(timer)
+    timer = null
+    time = 0
+    timeText.textContent = time
+})
+</script>
+
+</body>
+</html>
